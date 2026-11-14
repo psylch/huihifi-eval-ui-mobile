@@ -1,4 +1,5 @@
 import { INDICATOR_STYLES, SCORE_RANGE, ZONES } from '../constants';
+import { dimensionLabel, IS_EN, ZONE_LABELS_EN } from '../i18n';
 
 interface PairScore {
   // Stable composite key (productId::tuningMode). React-friendly and
@@ -42,7 +43,7 @@ export function BarChart({
             className="text-[14px] font-semibold"
             style={{ color: 'var(--text-primary)' }}
           >
-            {dimensionName}
+            {dimensionLabel(dimensionName)}
           </p>
           <p
             className="text-[10px] mt-0.5"
@@ -110,13 +111,15 @@ function ZoneRuler() {
           return (
             <div
               key={zone.key}
-              className="text-[9px] font-medium text-center"
+              // English abbreviations are wider than 轻度(低); the mild zone is
+              // only ~17px on a 360px phone, so English uses a slightly smaller face.
+              className={`${IS_EN ? 'text-[length:min(8px,2.2vw)] tracking-[-0.025em] leading-tight' : 'text-[9px]'} font-medium text-center`}
               style={{
                 width: `${widthPct}%`,
                 color: zone.color,
               }}
             >
-              {zone.label}
+              {IS_EN ? ZONE_LABELS_EN[zone.key] ?? zone.label : zone.label}
             </div>
           );
         })}

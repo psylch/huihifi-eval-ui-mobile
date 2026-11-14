@@ -6,6 +6,7 @@ import { ErrorState } from './components/ErrorState';
 import { LoadingState } from './components/LoadingState';
 import { SubTabBar } from './components/SubTabBar';
 import { SUB_TABS, type SubTabId } from './constants';
+import { t } from './i18n';
 import type { ErrorKind, FetchResult, PairData, ScoreItem } from './types';
 
 interface AppError {
@@ -149,7 +150,7 @@ export default function App() {
               className="text-center text-sm py-12"
               style={{ color: 'var(--text-tertiary)' }}
             >
-              该产品暂无此类别数据
+              {t.emptyCategory}
             </p>
           ) : (
             <div className="flex flex-col gap-6">

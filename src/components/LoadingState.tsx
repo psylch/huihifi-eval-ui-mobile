@@ -1,3 +1,5 @@
+import { t } from '../i18n';
+
 // Full-viewport loading indicator shown while the product detail
 // request is in flight. Simple Tailwind `animate-spin` ring over a
 // neutral circle border, with a muted subtitle underneath.
@@ -17,7 +19,7 @@ export function LoadingState() {
         className="text-sm"
         style={{ color: 'var(--text-secondary)' }}
       >
-        加载中...
+        {t.loading}
       </p>
     </div>
   );
